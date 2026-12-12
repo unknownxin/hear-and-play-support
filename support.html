@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="听见 (Hear & Play) 技术支持与常见问题：静音键发声、麦克风权限、恢复购买与科学练耳方法。">
+  <title>技术支持 · 听见 (Hear &amp; Play)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c10;
+      --card: #151822;
+      --elevated: #1d2130;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold-border: rgba(232, 188, 114, 0.34);
+      --ink: #f5f3ee;
+      --muted: #a6acbf;
+      --gold: #e8bc72;
+      --gold-bright: #f7dba2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.76 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: #1a1b24; border: 1px solid var(--gold-border); color: var(--gold);
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover, nav a.active { color: var(--gold-bright); }
+    .lang-btn {
+      background: var(--elevated); color: var(--gold-bright); border: 1px solid var(--gold-border);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 32px 0 8px; color: var(--gold-bright); }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    details {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-top: 14px;
+    }
+    details[open] { border-color: var(--gold-border); }
+    summary {
+      cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1.04rem;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .contact {
+      margin-top: 26px; background: var(--card); border: 1px solid var(--gold-border);
+      border-radius: 18px; padding: 24px;
+    }
+    .contact h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); }
+    .contact p { margin: 0 0 12px; color: var(--muted); }
+    .cta {
+      display: inline-block; padding: 11px 20px; border-radius: 12px; text-decoration: none;
+      background: linear-gradient(135deg, #f6d799, #e8bc72); color: #13151b; font-weight: 800;
+      font-size: 0.94rem;
+    }
+    a.inline { color: var(--gold-bright); text-underline-offset: 4px; }
+    footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+    [data-lang="en"] { display: none; }
+    html.lang-en [data-lang="zh"] { display: none; }
+    html.lang-en [data-lang="en"] { display: initial; }
+    html.lang-en div[data-lang="en"], html.lang-en p[data-lang="en"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span data-lang="zh">听见</span>
+        <span data-lang="en">Hear &amp; Play</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html"><span data-lang="zh">概览</span><span data-lang="en">Overview</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a class="active" href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      </nav>
+    </header>
+
+    <main>
+      <h1><span data-lang="zh">技术支持与常见问题</span><span data-lang="en">Support &amp; FAQ</span></h1>
+      <div class="meta">
+        <span data-lang="zh">遇到使用问题？先查看下方高频解答，或直接向开发者提交反馈。</span>
+        <span data-lang="en">Need help? Browse common answers below or open a support ticket with the developer.</span>
+      </div>
+
+      <details open>
+        <summary>
+          <span data-lang="zh">1. iPhone 打开了静音键，为什么依然能发声 / 如果听不到声音怎么办？</span>
+          <span data-lang="en">1. Why does audio play with the Mute switch on, or what if I hear no sound?</span>
+        </summary>
+        <p data-lang="zh">《听见》作为专业音乐训练应用，默认使用 iOS 媒体播放音频会话，因此即使开启侧边静音键也能清晰听到钢琴采样。如果您听不到声音，请依次检查：① 调高 iPhone 媒体音量；② 确认未意外连接处于静音或远处的蓝牙耳机/音箱；③ 在练习页点击「定调」或前往「琴键」Tab 试弹白键测试。</p>
+        <p data-lang="en">Hear &amp; Play configures iOS media playback audio so piano samples remain audible even with the side Mute switch enabled. If you hear nothing, check: (1) device media volume; (2) connected Bluetooth headphones/speakers; (3) tap “Cadence” or press a key in the Piano tab.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="zh">2. 麦克风权限如何开启？视唱功能会录音吗？</span>
+          <span data-lang="en">2. How do I enable microphone access, and does Sight-Singing record audio?</span>
+        </summary>
+        <p data-lang="zh">首次进入「视唱」或复盘页点击麦克风时，点击「继续」并在系统弹窗选择允许即可。如果此前拒绝过权限，请前往 iPhone「设置」→「听见」→ 打开「麦克风」，或在视唱页顶部切换为「琴键」模式作答。麦克风数据仅在设备内存实时分析音高，绝不录音或上传。</p>
+        <p data-lang="en">Tap “Continue” on the Sight-Singing card and allow microphone access in the iOS prompt. If previously denied, enable it in iOS Settings → Hear &amp; Play → Microphone, or switch to Keyboard mode at the top of the Sight-Singing tab. Audio is analyzed in RAM only and is never recorded or uploaded.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="zh">3. 换手机或重装后，如何恢复「听见 Pro」购买？如何取消订阅？</span>
+          <span data-lang="en">3. How do I restore Hear &amp; Play Pro or cancel a subscription?</span>
+        </summary>
+        <p data-lang="zh"><strong>恢复购买：</strong>确保设备已登录购买时使用的同一个 Apple ID，打开《听见》→ 进入「琴键」Tab → 点击 Pro 卡片中的「恢复」（或在 Paywall 底部点「恢复购买」）。<br><strong>取消订阅：</strong>前往 iPhone「设置」→ 顶部「Apple ID」→「订阅」→ 选择「听见」→ 取消订阅（须在到期前至少 24 小时操作）。</p>
+        <p data-lang="en"><strong>Restore:</strong> Sign in with the same Apple ID, open the Piano/Settings tab, and tap “Restore” (or “Restore Purchases” on the Pro screen).<br><strong>Cancel:</strong> Open iOS Settings → [Your Apple ID] → Subscriptions → Hear &amp; Play at least 24 hours before renewal.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="zh">4. 零基础怎么用《听见》最高效地提升听音扒歌能力？</span>
+          <span data-lang="en">4. How should a beginner practice with Hear &amp; Play?</span>
+        </summary>
+        <p data-lang="zh">建议每天专注练习 5–10 分钟：① 跟随「学习路线」从 1.1（1 Do vs 5 Sol）开始，每关先用 5 秒微课听清音级性格；② 保持盲听作答，答错时务必点击「对比听」和「解决路径（如 5→1）」，并顺手点麦克风哼唱一遍；③ 每天清空「画像」Tab 里的 SM-2 到期复习与易混组合辨析，2–4 周即可明显感受到听旋律抓骨干音的能力提升。</p>
+        <p data-lang="en">Practice 5–10 minutes daily: (1) Follow the learning path from Lesson 1.1 (1 Do vs 5 Sol) and listen to the 5-second micro-lesson; (2) Stay in blind mode—when you miss a question, use A/B comparison, tonic resolution playback, and sing it back; (3) Clear due SM-2 items and top confusions in the Progress tab.</p>
+      </details>
+
+      <section class="contact">
+        <h2><span data-lang="zh">联系技术支持</span><span data-lang="en">Contact Developer Support</span></h2>
+        <p data-lang="zh">如果您遇到闪退、音频异常或有课程改进建议，请在支持仓库提交 Issue，并附上您的 <strong>iPhone 机型、iOS 版本、App 版本号及复现步骤</strong>。请勿在公开页面留下手机号或其他个人隐私信息。</p>
+        <p data-lang="en">For bug reports, audio questions, or feature suggestions, please open an issue with your <strong>iPhone model, iOS version, app version, and steps to reproduce</strong>. Do not post private personal details publicly.</p>
+        <a class="cta" href="https://github.com/unknownxin/hear-and-play-support/issues" target="_blank" rel="noopener">
+          <span data-lang="zh">前往支持反馈页（GitHub Issues）</span>
+          <span data-lang="en">Open Support Ticket (GitHub Issues)</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span data-lang="zh">© 2026 听见 (Hear &amp; Play) · <a class="inline" href="privacy.html">隐私政策</a> · <a class="inline" href="terms.html">使用条款</a></span>
+      <span data-lang="en">© 2026 Hear &amp; Play · <a class="inline" href="privacy.html">Privacy Policy</a> · <a class="inline" href="terms.html">Terms of Use</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'hearandplay_web_lang';
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') || localStorage.getItem(key) || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh');
+      function apply(lang) {
+        var isEn = lang === 'en';
+        document.documentElement.classList.toggle('lang-en', isEn);
+        document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+        localStorage.setItem(key, isEn ? 'en' : 'zh');
+      }
+      apply(initial);
+      document.getElementById('langToggle').addEventListener('click', function () {
+        apply(document.documentElement.classList.contains('lang-en') ? 'zh' : 'en');
+      });
+    })();
+  </script>
+</body>
+</html>

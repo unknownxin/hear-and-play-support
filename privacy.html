@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="听见 (Hear & Play) 隐私政策：纯离线运行、零账号零服务器、不收集任何个人数据、麦克风仅本地实时测音高。">
+  <title>隐私政策 · 听见 (Hear &amp; Play)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c10;
+      --card: #151822;
+      --elevated: #1d2130;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold-border: rgba(232, 188, 114, 0.34);
+      --ink: #f5f3ee;
+      --muted: #a6acbf;
+      --gold: #e8bc72;
+      --gold-bright: #f7dba2;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.76 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: #1a1b24; border: 1px solid var(--gold-border); color: var(--gold);
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover, nav a.active { color: var(--gold-bright); }
+    .lang-btn {
+      background: var(--elevated); color: var(--gold-bright); border: 1px solid var(--gold-border);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin: 32px 0 6px; color: var(--gold-bright); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .summary {
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 22px; color: var(--ink);
+    }
+    .summary strong { color: var(--emerald); }
+    section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px 24px; margin-top: 18px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.16rem; color: var(--ink); }
+    p, li { color: var(--muted); margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 6px 0 0; }
+    a.inline { color: var(--gold-bright); text-underline-offset: 4px; }
+    footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+    [data-lang="en"] { display: none; }
+    html.lang-en [data-lang="zh"] { display: none; }
+    html.lang-en [data-lang="en"] { display: initial; }
+    html.lang-en div[data-lang="en"], html.lang-en p[data-lang="en"],
+    html.lang-en ul[data-lang="en"], html.lang-en section[data-lang="en"] { display: block; }
+    html.lang-en li[data-lang="en"] { display: list-item; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span data-lang="zh">听见</span>
+        <span data-lang="en">Hear &amp; Play</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html"><span data-lang="zh">概览</span><span data-lang="en">Overview</span></a>
+        <a class="active" href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      </nav>
+    </header>
+
+    <main>
+      <h1><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span></h1>
+      <div class="meta">
+        <span data-lang="zh">适用应用：《听见》（com.lynx.hearandplay） · 生效与更新日期：2026 年 12 月 12 日</span>
+        <span data-lang="en">Applies to: Hear &amp; Play (com.lynx.hearandplay) · Effective &amp; Updated: December 12, 2026</span>
+      </div>
+
+      <div class="summary">
+        <p data-lang="zh" style="margin:0;color:var(--ink);">
+          <strong>核心承诺：</strong>《听见》是一款纯离线运行的练耳工具。我们<strong>不要求注册账号</strong>、<strong>没有自有后端服务器</strong>、<strong>不接入任何第三方广告或统计分析 SDK</strong>，也<strong>不收集、不存储、不出售任何个人数据</strong>。
+        </p>
+        <p data-lang="en" style="margin:0;color:var(--ink);">
+          <strong>Core Commitment:</strong> Hear &amp; Play works 100% offline. We require <strong>no account</strong>, operate <strong>no developer backend</strong>, include <strong>no third-party ads or analytics SDKs</strong>, and <strong>do not collect, store, or sell any personal data</strong>.
+        </p>
+      </div>
+
+      <section>
+        <h2><span data-lang="zh">1. 数据收集声明（不收集任何数据）</span><span data-lang="en">1. Data Collection (Zero Data Collected)</span></h2>
+        <p data-lang="zh">本应用在 App Store 隐私标签中如实声明为「不收集数据」。应用不会收集您的姓名、邮箱、位置信息、设备标识符（IDFA）、使用行为日志或诊断遥测数据，也不会跨应用或跨网站跟踪您。</p>
+        <p data-lang="en">In accordance with Apple's App Privacy Details, Hear &amp; Play collects no data. We do not collect your name, email, location, advertising identifiers (IDFA), usage analytics, or diagnostics, and we never track you across apps or websites.</p>
+      </section>
+
+      <section>
+        <h2><span data-lang="zh">2. 麦克风权限与本地实时音高分析</span><span data-lang="en">2. Microphone Permission &amp; On-Device Pitch Detection</span></h2>
+        <p data-lang="zh">仅当您主动使用「视唱验收」或复盘页「跟唱内化」功能时，iOS 系统才会向您请求麦克风权限。</p>
+        <p data-lang="en">iOS requests microphone access only when you actively engage the Sight-Singing or sing-back review feature.</p>
+        <ul>
+          <li data-lang="zh">麦克风采集的音频流仅在设备内存中实时计算基频音高与音分偏差（cents），分析完毕即刻丢弃。</li>
+          <li data-lang="zh">应用<strong>绝不录制音频文件</strong>、<strong>绝不写入本地磁盘</strong>，也<strong>绝不向网络上传任何语音数据</strong>。</li>
+          <li data-lang="zh">您随时可在 iPhone「设置」→「隐私与安全性」→「麦克风」中撤回权限；撤回后仍可使用琴键替代作答及全部听辨训练功能。</li>
+          <li data-lang="en">Audio buffers are analyzed strictly in device RAM to calculate real-time pitch and cent deviation, then discarded immediately.</li>
+          <li data-lang="en">The app <strong>never records audio files</strong>, <strong>never writes audio to disk</strong>, and <strong>never uploads voice data</strong>.</li>
+          <li data-lang="en">You may revoke microphone access anytime in iOS Settings → Privacy &amp; Security → Microphone. Keyboard fallback and all ear training drills remain fully usable without microphone access.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span data-lang="zh">3. 本地学习记录存储</span><span data-lang="en">3. Local Learning Progress Storage</span></h2>
+        <p data-lang="zh">您的关卡进度、SM-2 遗忘曲线记忆数据、错题记录、能力画像与界面偏好仅保存在您的设备沙盒内（使用系统标准 <code>UserDefaults</code> 与本地应用容器）。您可在 App 内「琴键与设置」中随时「清除练习记录」，或在设备上卸载应用以彻底移除所有本地数据。</p>
+        <p data-lang="en">Your lesson progress, SM-2 review schedule, mistake history, mastery matrix, and preferences are stored exclusively inside your device's sandbox (standard <code>UserDefaults</code> and local app storage). You can erase practice records anytime inside Settings, or uninstall the app to remove all local data permanently.</p>
+      </section>
+
+      <section>
+        <h2><span data-lang="zh">4. 应用内购买（Apple StoreKit）</span><span data-lang="en">4. In-App Purchases (Apple StoreKit)</span></h2>
+        <p data-lang="zh">「听见 Pro」订阅与终身买断交易完全由 Apple 通过原生 StoreKit 框架处理。开发者无法查看您的支付方式、账单地址或 Apple ID 账户信息。有关支付隐私请参阅 <a class="inline" href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。</p>
+        <p data-lang="en">All Hear &amp; Play Pro subscriptions and Lifetime purchases are processed exclusively by Apple via native StoreKit. The developer never sees your payment method, billing details, or Apple ID information. See <a class="inline" href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> for payment processing details.</p>
+      </section>
+
+      <section>
+        <h2><span data-lang="zh">5. 音频采样授权与开源署名（CC BY 3.0）</span><span data-lang="en">5. Piano Sample License &amp; Attribution (CC BY 3.0)</span></h2>
+        <p data-lang="zh">本应用内置的真实三角钢琴离线采样衍生自 <strong>Salamander Grand Piano V3</strong>（作者：Alexander Holm，录制乐器：Yamaha C5 三角钢琴），依据 <a class="inline" href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 Unported (CC BY 3.0)</a> 许可使用。</p>
+        <p data-lang="en">The bundled offline acoustic piano samples are derived from <strong>Salamander Grand Piano V3</strong> by Alexander Holm (recorded on a Yamaha C5 grand piano), used under the <a class="inline" href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 Unported (CC BY 3.0)</a> license.</p>
+        <ul>
+          <li data-lang="zh">修改说明：从 Tone.js 发布的 MP3 版本中选取 12 个采样音高，提取左声道并经裁切、淡化、电平归一化与 44.1 kHz 单声道 MP3 离线重编码，播放时按目标音高实时插值与包络混音。</li>
+          <li data-lang="en">Modifications: 12 sampled pitches were selected from the Tone.js MP3 distribution, converted to left-channel mono, trimmed, faded, loudness-normalized, and re-encoded as offline 44.1 kHz MP3 assets, interpolated in real time during playback.</li>
+          <li><a class="inline" href="https://archive.org/details/SalamanderGrandPianoV3"><span data-lang="zh">原始录音项目（Internet Archive）</span><span data-lang="en">Original Recordings (Internet Archive)</span></a></li>
+          <li><a class="inline" href="https://github.com/Tonejs/audio/blob/master/salamander/README"><span data-lang="zh">作者与许可说明（Tone.js README）</span><span data-lang="en">Author &amp; License Notice (Tone.js README)</span></a></li>
+          <li><a class="inline" href="https://github.com/Tonejs/audio/tree/efd8296360f9526e379bfbe5c1698ff54d6a1d34/salamander"><span data-lang="zh">固定来源版本（Tone.js Audio Commit）</span><span data-lang="en">Pinned Source Commit (Tone.js Audio)</span></a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span data-lang="zh">6. 政策更新与联系我们</span><span data-lang="en">6. Policy Updates &amp; Contact</span></h2>
+        <p data-lang="zh">若本政策因新版本功能调整需要更新，我们将在本页面公布修订日期。如有任何隐私疑问，请前往 <a class="inline" href="support.html">技术支持页面</a>联系开发者。</p>
+        <p data-lang="en">If this policy is updated for future releases, the effective date above will be revised accordingly. For any privacy questions, please reach us via the <a class="inline" href="support.html">Support page</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span data-lang="zh">© 2026 听见 (Hear &amp; Play) · <a class="inline" href="terms.html">使用条款</a> · <a class="inline" href="support.html">技术支持</a></span>
+      <span data-lang="en">© 2026 Hear &amp; Play · <a class="inline" href="terms.html">Terms of Use</a> · <a class="inline" href="support.html">Support</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'hearandplay_web_lang';
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') || localStorage.getItem(key) || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh');
+      function apply(lang) {
+        var isEn = lang === 'en';
+        document.documentElement.classList.toggle('lang-en', isEn);
+        document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+        localStorage.setItem(key, isEn ? 'en' : 'zh');
+      }
+      apply(initial);
+      document.getElementById('langToggle').addEventListener('click', function () {
+        apply(document.documentElement.classList.contains('lang-en') ? 'zh' : 'en');
+      });
+    })();
+  </script>
+</body>
+</html>

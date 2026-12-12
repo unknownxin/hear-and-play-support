@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="听见 (Hear & Play) — 纯离线科学听音练耳与视唱 iOS App，提供技术支持、隐私政策与使用条款。">
+  <title>听见 · Hear &amp; Play — 纯离线科学听音练耳</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c10;
+      --card: #151822;
+      --elevated: #1d2130;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold-border: rgba(232, 188, 114, 0.34);
+      --ink: #f5f3ee;
+      --muted: #9aa0b4;
+      --gold: #e8bc72;
+      --gold-bright: #f7dba2;
+      --emerald: #34d399;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, rgba(232, 188, 114, 0.14), transparent 48%), var(--bg);
+      color: var(--ink);
+      font: 16px/1.72 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--ink); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #272219, #151822);
+      border: 1px solid var(--gold-border); color: var(--gold); font-size: 1rem;
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color .18s; }
+    nav a:hover, nav a.active { color: var(--gold-bright); }
+    .lang-btn {
+      background: var(--elevated); color: var(--gold-bright); border: 1px solid var(--gold-border);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(232, 188, 114, 0.12); border: 1px solid var(--gold-border);
+      color: var(--gold-bright); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 3.1rem); line-height: 1.16; margin: 18px 0 14px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff8ea 0%, #f7dba2 60%, #e8bc72 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 1.04rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-top: 32px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; transition: border-color .2s;
+    }
+    .card.highlight { border-color: var(--gold-border); }
+    .card h2, .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--ink); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--emerald);
+      margin-bottom: 8px;
+    }
+    .quick-links {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 28px;
+    }
+    .link-card {
+      display: block; text-decoration: none; background: var(--card);
+      border: 1px solid var(--gold-border); border-radius: 16px; padding: 18px 20px;
+      color: var(--ink); transition: transform .15s, background .15s;
+    }
+    .link-card:hover { background: var(--elevated); transform: translateY(-2px); }
+    .link-card strong { display: block; color: var(--gold-bright); font-size: 1rem; margin-bottom: 4px; }
+    .link-card span { display: block; color: var(--muted); font-size: 0.88rem; }
+    section.panel {
+      margin-top: 24px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    section.panel h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--gold-bright); }
+    section.panel p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+    a.inline { color: var(--gold-bright); text-underline-offset: 4px; }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    [data-lang="en"] { display: none; }
+    html.lang-en [data-lang="zh"] { display: none; }
+    html.lang-en [data-lang="en"] { display: initial; }
+    html.lang-en div[data-lang="en"], html.lang-en p[data-lang="en"],
+    html.lang-en section[data-lang="en"], html.lang-en ul[data-lang="en"],
+    html.lang-en li[data-lang="en"] { display: block; }
+    html.lang-en li[data-lang="en"] { display: list-item; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span data-lang="zh">听见</span>
+        <span data-lang="en">Hear &amp; Play</span>
+      </a>
+      <nav aria-label="Primary">
+        <a class="active" href="index.html"><span data-lang="zh">概览</span><span data-lang="en">Overview</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">
+          <span data-lang="zh">iOS 纯离线科学练耳 · 音乐双子星</span>
+          <span data-lang="en">Offline Scientific Ear Training for iOS</span>
+        </div>
+        <h1>
+          <span data-lang="zh">零基础也能学会听音扒歌</span>
+          <span data-lang="en">Train Your Ear From Two Notes to Full Songs</span>
+        </h1>
+        <p class="lead" data-lang="zh">
+          从 1 Do 与 5 Sol 两个音起步，循序渐进掌握调内音级、音程、和弦、流行和弦进行与主动视唱。内置真实三角钢琴采样，完全离线运行，零账号、零广告、零数据收集。
+        </p>
+        <p class="lead" data-lang="en">
+          Start with just two scale degrees (1 Do vs 5 Sol) and build real relative pitch across 6 chapters, 29 lessons, blind listening stages, real-time sight-singing, and SM-2 spaced repetition—100% offline with zero accounts and zero tracking.
+        </p>
+      </section>
+
+      <div class="grid">
+        <article class="card highlight">
+          <div class="badge"><span data-lang="zh">循序渐进</span><span data-lang="en">PROGRESSIVE</span></div>
+          <h3><span data-lang="zh">6 大章节 · 29 节微课</span><span data-lang="en">6 Chapters · 29 Guided Lessons</span></h3>
+          <p data-lang="zh">5 秒极简课前微课建立音级感觉，从 2 选 1 卡片自然过渡到多调、音程、和弦转位与 16+ 流行和弦进行。</p>
+          <p data-lang="en">5-second micro-lessons introduce scale-degree feel before moving from 2-choice cards to intervals, chord inversions, and 16+ pop progressions.</p>
+        </article>
+        <article class="card">
+          <div class="badge"><span data-lang="zh">绝对盲听</span><span data-lang="en">TRUE BLIND EAR</span></div>
+          <h3><span data-lang="zh">定调 · 听音 · 对比复盘</span><span data-lang="en">Cadence · Blind Drill · Resolution</span></h3>
+          <p data-lang="zh">答题零泄密，答错支持「对比听」与「5→1 解决路径」并一键跟唱内化，配 Salamander Grand Piano V3 真实采样。</p>
+          <p data-lang="en">No visual giveaways before you answer. Review mistakes with A/B comparison, tonic resolution playback, and Salamander Grand Piano V3 samples.</p>
+        </article>
+        <article class="card">
+          <div class="badge"><span data-lang="zh">端侧隐私</span><span data-lang="en">100% ON-DEVICE</span></div>
+          <h3><span data-lang="zh">离线视唱与 SM-2 记忆</span><span data-lang="en">Offline Sight-Singing &amp; SM-2</span></h3>
+          <p data-lang="zh">麦克风仅在设备内存实时测音准，不录音不上传。12 音程与 7 和弦掌握矩阵自动定位薄弱项。</p>
+          <p data-lang="en">Microphone pitch detection runs solely in local memory with zero recording or upload. Track mastery across 12 intervals and 7 chords.</p>
+        </article>
+      </div>
+
+      <div class="quick-links">
+        <a class="link-card" href="privacy.html">
+          <strong><span data-lang="zh">隐私政策 →</span><span data-lang="en">Privacy Policy →</span></strong>
+          <span data-lang="zh">零数据收集、本地麦克风说明与 CC BY 3.0 钢琴采样署名</span>
+          <span data-lang="en">Zero data collection, local mic pitch analysis, and CC BY 3.0 piano credits</span>
+        </a>
+        <a class="link-card" href="terms.html">
+          <strong><span data-lang="zh">使用条款与订阅协议 →</span><span data-lang="en">Terms of Use &amp; Subscriptions →</span></strong>
+          <span data-lang="zh">听见 Pro 月度/年度（7 天试用）/终身买断、自动续费与取消路径</span>
+          <span data-lang="en">Hear &amp; Play Pro plans, 7-day trial, auto-renewal, cancellation &amp; refunds</span>
+        </a>
+        <a class="link-card" href="support.html">
+          <strong><span data-lang="zh">技术支持与常见问题 →</span><span data-lang="en">Support &amp; FAQ →</span></strong>
+          <span data-lang="zh">静音键发声、麦克风权限、恢复购买与科学练耳指南</span>
+          <span data-lang="en">Silent switch audio, microphone permissions, restoring purchases &amp; FAQ</span>
+        </a>
+      </div>
+
+      <section class="panel" id="sister-app">
+        <h2>
+          <span data-lang="zh">姐妹应用 · 《拾音谱》</span>
+          <span data-lang="en">Sister App · Shiyinpu</span>
+        </h2>
+        <p data-lang="zh">
+          练耳与扒谱相辅相成：《听见》帮你练就听觉直觉，《拾音谱》用端侧 Core ML 将钢琴录音与视频离线转为高清钢琴双谱表与 A4 PDF。访问 <a class="inline" href="https://unknownxin.github.io/shiyinpu-support/">拾音谱支持页</a>了解更多。
+        </p>
+        <p data-lang="en">
+          Ear training meets transcription: Hear &amp; Play sharpens your musical ear while Shiyinpu turns piano recordings and videos into grand staff sheet music and HD A4 PDFs completely offline. Visit the <a class="inline" href="https://unknownxin.github.io/shiyinpu-support/">Shiyinpu Support Page</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <span data-lang="zh">© 2026 听见 (Hear &amp; Play) · Bundle ID: com.lynx.hearandplay</span>
+        <span data-lang="en">© 2026 Hear &amp; Play · Bundle ID: com.lynx.hearandplay</span>
+      </div>
+      <div>
+        <a class="inline" href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a> ·
+        <a class="inline" href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a> ·
+        <a class="inline" href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'hearandplay_web_lang';
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') || localStorage.getItem(key) || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh');
+      function apply(lang) {
+        var isEn = lang === 'en';
+        document.documentElement.classList.toggle('lang-en', isEn);
+        document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+        localStorage.setItem(key, isEn ? 'en' : 'zh');
+      }
+      apply(initial);
+      var btn = document.getElementById('langToggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          apply(document.documentElement.classList.contains('lang-en') ? 'zh' : 'en');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
